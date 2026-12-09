@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='13' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='20' cy='22' r='9' fill='%23f5a4c2'/%3E%3Ccircle cx='44' cy='22' r='9' fill='%23f5a4c2'/%3E%3Ccircle cx='23' cy='38' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='41' cy='38' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='32' cy='28' r='8' fill='%23f8cf3f'/%3E%3Cpath d='M32 40v18' stroke='%2367c93a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,600;0,700;0,800;1,700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0b09;
@@ -100,7 +100,7 @@
   }
   .art{
     margin:0;
-    font-family:"Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,"Liberation Mono",monospace;
+    font-family:"Roboto Mono","Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",Menlo,"Liberation Mono",monospace;
     font-size:var(--art-size);
     line-height:var(--art-line);
     letter-spacing:0;
@@ -262,7 +262,7 @@ const CELL_ASPECT = 1.58;
   const header = document.querySelector('header');
   const probe = document.createElement('span');
   probe.textContent = 'M'.repeat(100);
-  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:"Cascadia Mono","Cascadia Code",Consolas,Menlo,monospace;font-size:100px;line-height:1;';
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:"Roboto Mono","Cascadia Mono","Cascadia Code",Consolas,Menlo,monospace;font-size:100px;line-height:1;';
   document.body.appendChild(probe);
   const ratio = probe.getBoundingClientRect().width / 100 / 100;
   probe.remove();
