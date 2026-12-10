@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title id="pageTitle">Для Аяулым — маленький подарок</title>
+<title id="pageTitle">Цифровой букет — маленький подарок</title>
 <meta name="theme-color" content="#080b0a">
-<meta name="description" id="metaDescription" content="Цифровой букет из символов: цветы, которые не завянут. Открытка работает без интернета.">
+<meta name="description" id="metaDescription" content="Цифровой букет из символов: выберите букет, впишите имя, пожелание и подпись. Открытка работает без интернета.">
 <meta property="og:type" content="website">
-<meta property="og:title" id="ogTitle" content="Для Аяулым — маленький подарок">
-<meta property="og:description" id="ogDescription" content="Цифровой букет из символов: цветы, которые не завянут.">
+<meta property="og:title" id="ogTitle" content="Цифровой букет — маленький подарок">
+<meta property="og:description" id="ogDescription" content="Цифровой букет из символов: выберите букет и соберите свою открытку.">
 <meta property="og:url" content="https://netlapps.github.io/milye-podarki/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='13' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='20' cy='22' r='9' fill='%23f5a4c2'/%3E%3Ccircle cx='44' cy='22' r='9' fill='%23f5a4c2'/%3E%3Ccircle cx='23' cy='38' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='41' cy='38' r='9' fill='%23ee82a6'/%3E%3Ccircle cx='32' cy='28' r='8' fill='%23f8cf3f'/%3E%3Cpath d='M32 40v18' stroke='%2367c93a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -134,6 +134,19 @@ canvas{
   line-height:1.55;
   text-wrap:balance;
 }
+.name.is-prompt{
+  font-size:clamp(18px,3vw,23px);
+  font-weight:700; letter-spacing:.01em;
+  color:#e7a8c2;
+  border-bottom:1px dashed rgba(238,130,166,.42);
+  padding-bottom:3px;
+  margin-bottom:9px;
+}
+.wish.is-prompt{
+  color:#aab4a2;
+  border-bottom:1px dashed rgba(195,204,188,.3);
+  padding-bottom:2px;
+}
 .cursor{
   display:block; height:1em; margin-top:5px;
   color:#aebba6;
@@ -141,7 +154,7 @@ canvas{
   animation:blink 1.3s steps(2) infinite;
 }
 @keyframes blink{50%{opacity:0;}}
-.gift-mode .name, .gift-mode .tag{cursor:default;}
+.gift-mode .name, .gift-mode .wish, .gift-mode .tag{cursor:default;}
 @media (max-width:640px){
   header{padding:18px 20px 0; gap:10px;}
   .brand-name{font-size:11.5px; letter-spacing:.1em;}
@@ -168,11 +181,11 @@ body.sheet-open{overflow:hidden;}
 }
 .tag:hover{color:#e6dcc8; border-color:rgba(236,226,207,.26);}
 .tag:focus-visible{outline:2px solid var(--pink); outline-offset:3px;}
-.name{
+.name, .wish{
   cursor:pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.name:focus-visible{outline:2px solid var(--pink); outline-offset:5px; border-radius:4px;}
+.name:focus-visible, .wish:focus-visible{outline:2px solid var(--pink); outline-offset:5px; border-radius:4px;}
 
 .sheet{
   position:fixed; top:0; bottom:0; left:auto; right:20px;
@@ -252,6 +265,42 @@ body.sheet-open{overflow:hidden;}
   margin:6px 0 0;
   color:#6f7164; font-size:9.5px; line-height:1.4;
 }
+.field-label{
+  display:block; margin-bottom:7px;
+  color:#a7a795; font-size:9.5px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+}
+.bouquet-picker{
+  display:grid; grid-template-columns:1fr 1fr; gap:7px;
+}
+.bouquet-option{
+  display:flex; align-items:center; gap:8px;
+  min-height:34px; padding:8px 9px;
+  border:1px solid rgba(236,226,207,.12);
+  border-radius:10px;
+  background:rgba(0,0,0,.22);
+  color:#b9b9a8;
+  font:700 9.5px/1.2 "Nunito","Segoe UI",sans-serif;
+  letter-spacing:.04em;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .2s ease, background .2s ease, color .2s ease;
+}
+.bouquet-option:hover{border-color:rgba(236,226,207,.28); color:#e6dcc8;}
+.bouquet-option.is-active{
+  border-color:rgba(238,130,166,.66);
+  background:rgba(238,130,166,.08);
+  color:#f6dbe5;
+}
+.bouquet-option:focus-visible{outline:2px solid var(--pink); outline-offset:2px;}
+.swatch{
+  width:14px; height:14px; border-radius:50%; flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.swatch-classic{background:conic-gradient(#ff9cda,#ff6278,#f8cd61,#d1aff0,#ff9cda);}
+.swatch-rose{background:conic-gradient(#f7a9c4,#e85d7a,#fde7ee,#f7a9c4);}
+.swatch-daisy{background:conic-gradient(#fffdf4,#f8e79a,#fff3c4,#fffdf4);}
+.swatch-lilac{background:conic-gradient(#c9a7f2,#9d7ad6,#e7d9ff,#c9a7f2);}
 .sheet-actions{
   display:grid; grid-template-columns:1fr 1fr; gap:8px;
   margin-top:18px;
@@ -340,9 +389,9 @@ body.sheet-open{overflow:hidden;}
         <canvas id="art" role="img" aria-label="Букет из семи цветов: розовые, красный, белый, жёлтые и сиреневый, в зелёной обёртке с розовым бантом."></canvas>
       </div>
       <div class="caption" id="caption">
-        <p class="eyebrow">цветы, которые не завянут</p>
-        <h1 class="name" id="name" tabindex="0" aria-haspopup="dialog" title="Изменить имя и пожелание">Аяулым</h1>
-        <p class="wish" id="wish">Удачи на экзаменах</p>
+        <p class="eyebrow" id="eyebrow">цветы, которые не завянут</p>
+        <h1 class="name is-prompt" id="name" tabindex="0" aria-haspopup="dialog" title="Изменить имя и пожелание">нажмите, чтобы ввести имя</h1>
+        <p class="wish is-prompt" id="wish" tabindex="0" role="button" aria-haspopup="dialog" title="Изменить пожелание">нажмите, чтобы ввести пожелание</p>
         <span class="cursor" aria-hidden="true">_</span>
       </div>
     </section>
@@ -356,7 +405,7 @@ body.sheet-open{overflow:hidden;}
       <div>
         <p class="sheet-kicker">цифровой букет</p>
         <h2 class="sheet-title" id="sheetTitle">Свой букет</h2>
-        <p class="sheet-sub">Имя и пожелание сразу появятся на открытке.</p>
+        <p class="sheet-sub">Имя, пожелание и подпись сразу появятся на открытке.</p>
       </div>
       <button class="close" id="closeSheet" type="button" aria-label="Закрыть">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -366,15 +415,31 @@ body.sheet-open{overflow:hidden;}
     </div>
 
     <div class="field">
-      <label for="nameInput">Имя <span class="count" id="nameCount">7/20</span></label>
-      <input id="nameInput" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Аяулым" value="Аяулым">
+      <label for="nameInput">Имя <span class="count" id="nameCount">0/20</span></label>
+      <input id="nameInput" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Введите имя">
       <p class="hint">Можно оставить пустым — тогда будет «тебе».</p>
     </div>
 
     <div class="field">
-      <label for="wishInput">Пожелание <span class="count" id="wishCount">19/40</span></label>
-      <input id="wishInput" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Удачи на экзаменах" value="Удачи на экзаменах">
+      <label for="wishInput">Пожелание <span class="count" id="wishCount">0/40</span></label>
+      <input id="wishInput" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Введите пожелание">
       <p class="hint">Короткая строка под именем. Можно убрать совсем.</p>
+    </div>
+
+    <div class="field">
+      <label for="captionInput">Подпись <span class="count" id="captionCount">25/40</span></label>
+      <input id="captionInput" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="цветы, которые не завянут">
+      <p class="hint">Строка над именем. Можно изменить или убрать.</p>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Букет</span>
+      <div class="bouquet-picker" id="bouquetPicker" role="group" aria-label="Выберите букет">
+        <button class="bouquet-option is-active" type="button" data-bouquet="classic" aria-pressed="true"><span class="swatch swatch-classic" aria-hidden="true"></span>как в видео</button>
+        <button class="bouquet-option" type="button" data-bouquet="rose" aria-pressed="false"><span class="swatch swatch-rose" aria-hidden="true"></span>розовый</button>
+        <button class="bouquet-option" type="button" data-bouquet="daisy" aria-pressed="false"><span class="swatch swatch-daisy" aria-hidden="true"></span>ромашковый</button>
+        <button class="bouquet-option" type="button" data-bouquet="lilac" aria-pressed="false"><span class="swatch swatch-lilac" aria-hidden="true"></span>сиреневый</button>
+      </div>
     </div>
 
     <div class="sheet-actions">
@@ -393,14 +458,17 @@ body.sheet-open{overflow:hidden;}
 (function(){
   'use strict';
 
-  const DEFAULTS = { name: 'Аяулым', wish: 'Удачи на экзаменах' };
-  const STORAGE_KEY = 'bouquet-canvas-v1';
+  const DEFAULT_CAPTION = 'цветы, которые не завянут';
+  const STORAGE_KEY = 'bouquet-canvas-v2';
   const MAX_NAME = 20;
   const MAX_WISH = 40;
+  const MAX_CAPTION = 40;
+  const BOUQUETS = ['classic', 'rose', 'daisy', 'lilac'];
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const nameEl = $('#name');
   const wishEl = $('#wish');
+  const eyebrowEl = $('#eyebrow');
   const artEl = $('#art');
   const captionEl = $('#caption');
   const pageTitle = $('#pageTitle');
@@ -411,8 +479,11 @@ body.sheet-open{overflow:hidden;}
   const sheet = $('#sheet');
   const nameInput = $('#nameInput');
   const wishInput = $('#wishInput');
+  const captionInput = $('#captionInput');
   const nameCount = $('#nameCount');
   const wishCount = $('#wishCount');
+  const captionCount = $('#captionCount');
+  const bouquetPicker = $('#bouquetPicker');
   const sheetMessage = $('#sheetMessage');
   const downloadBtn = $('#downloadBtn');
   const shareBtn = $('#shareBtn');
@@ -434,6 +505,10 @@ body.sheet-open{overflow:hidden;}
     });
   }
 
+  function normalizeBouquet(value){
+    return BOUQUETS.indexOf(value) >= 0 ? value : 'classic';
+  }
+
   function readParams(){
     const params = new URLSearchParams(window.location.search);
     return {
@@ -441,6 +516,10 @@ body.sheet-open{overflow:hidden;}
       name: params.get('name') || '',
       hasWish: params.has('wish'),
       wish: params.get('wish') || '',
+      hasCaption: params.has('caption'),
+      caption: params.get('caption') || '',
+      hasBouquet: params.has('bouquet'),
+      bouquet: params.get('bouquet') || '',
       gift: params.get('gift') === '1'
     };
   }
@@ -453,7 +532,9 @@ body.sheet-open{overflow:hidden;}
       if (!draft || typeof draft !== 'object') return null;
       return {
         name: clean(draft.name, MAX_NAME),
-        wish: clean(draft.wish, MAX_WISH)
+        wish: clean(draft.wish, MAX_WISH),
+        caption: draft.caption == null ? DEFAULT_CAPTION : clean(draft.caption, MAX_CAPTION),
+        bouquet: normalizeBouquet(draft.bouquet)
       };
     }catch(e){ return null; }
   }
@@ -462,7 +543,9 @@ body.sheet-open{overflow:hidden;}
     try{
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
         name: clean(state.name, MAX_NAME),
-        wish: clean(state.wish, MAX_WISH)
+        wish: clean(state.wish, MAX_WISH),
+        caption: clean(state.caption, MAX_CAPTION),
+        bouquet: normalizeBouquet(state.bouquet)
       }));
     }catch(e){}
   }
@@ -475,9 +558,14 @@ body.sheet-open{overflow:hidden;}
   const giftMode = params.gift;
   const draft = giftMode ? null : loadDraft();
   const state = {
-    name: params.hasName ? clean(params.name, MAX_NAME) : (draft ? draft.name : DEFAULTS.name),
-    wish: params.hasWish ? clean(params.wish, MAX_WISH) : (draft ? draft.wish : DEFAULTS.wish)
+    name: params.hasName ? clean(params.name, MAX_NAME) : (draft ? draft.name : ''),
+    wish: params.hasWish ? clean(params.wish, MAX_WISH) : (draft ? draft.wish : ''),
+    caption: params.hasCaption ? clean(params.caption, MAX_CAPTION) : (draft ? draft.caption : DEFAULT_CAPTION),
+    bouquet: params.hasBouquet ? normalizeBouquet(params.bouquet) : (draft ? draft.bouquet : 'classic')
   };
+  nameInput.value = state.name;
+  wishInput.value = state.wish;
+  captionInput.value = state.caption;
 
   function visibleName(){
     return clean(state.name, MAX_NAME);
@@ -487,22 +575,68 @@ body.sheet-open{overflow:hidden;}
     return clean(state.wish, MAX_WISH);
   }
 
+  function visibleCaption(){
+    return clean(state.caption, MAX_CAPTION);
+  }
+
+  function updateBouquetButtons(){
+    if (!bouquetPicker) return;
+    const buttons = bouquetPicker.querySelectorAll('[data-bouquet]');
+    for (let i = 0; i < buttons.length; i++){
+      const btn = buttons[i];
+      const active = btn.getAttribute('data-bouquet') === state.bouquet;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function selectBouquet(id){
+    if (giftMode) return;
+    const next = normalizeBouquet(id);
+    state.bouquet = next;
+    artEl.setAttribute('data-bouquet', next);
+    if (artRuntime && artRuntime.setBouquet) artRuntime.setBouquet(next);
+    updateBouquetButtons();
+    renderText(true);
+    saveDraft();
+    syncUrl();
+  }
+
   function renderText(fit){
     const name = visibleName();
     const wish = visibleWish();
-    const shownName = name || 'тебе';
+    const caption = visibleCaption();
+    const showNamePrompt = !name && !giftMode;
+    const showWishPrompt = !wish && !giftMode;
+    const shownName = name || (giftMode ? 'тебе' : 'нажмите, чтобы ввести имя');
+    const shownWish = wish || (giftMode ? '' : 'нажмите, чтобы ввести пожелание');
+    const ariaName = name || (giftMode ? 'тебе' : '');
+    const bouquetLabel = state.bouquet === 'rose'
+      ? 'Букет из семи розовых цветов в зелёной обёртке.'
+      : state.bouquet === 'daisy'
+        ? 'Букет из семи ромашек в зелёной обёртке.'
+        : state.bouquet === 'lilac'
+          ? 'Букет из семи сиреневых цветов в зелёной обёртке.'
+          : 'Букет из семи цветов: розовые, красный, белый, жёлтые и сиреневый, в зелёной обёртке.';
 
     nameEl.textContent = shownName;
-    wishEl.textContent = wish;
-    wishEl.hidden = !wish;
+    nameEl.classList.toggle('is-prompt', showNamePrompt);
+    wishEl.textContent = shownWish;
+    wishEl.hidden = !shownWish;
+    wishEl.classList.toggle('is-prompt', showWishPrompt);
+    eyebrowEl.textContent = caption;
+    eyebrowEl.hidden = !caption;
     artEl.setAttribute('aria-label',
-      'Букет из семи цветов: розовые, красный, белый, жёлтые и сиреневый, в зелёной обёртке с розовым бантом. ' +
-      'Надпись: «Цветы, которые не завянут». Имя: ' + shownName + '.' +
-      (wish ? ' Пожелание: ' + wish + '.' : ''));
+      bouquetLabel +
+      (caption ? ' Надпись: «' + caption + '».' : '') +
+      (ariaName ? ' Имя: ' + ariaName + '.' : '') +
+      (wish ? ' Пожелание: ' + wish + '.' : '') +
+      (showNamePrompt ? ' Нажмите на подсказки, чтобы ввести имя и пожелание.' : ''));
 
-    const title = name ? 'Для ' + name + ' — маленький подарок' : 'Маленький подарок';
+    const title = name ? 'Для ' + name + ' — маленький подарок' : 'Цифровой букет — маленький подарок';
     const description = 'Цифровой букет из символов' + (name ? ' для ' + name : '') +
-      ': цветы, которые не завянут.' + (wish ? ' ' + wish : '');
+      ': ' + (caption ? caption.charAt(0).toLowerCase() + caption.slice(1) : 'цветы, которые не завянут') + '.' +
+      (wish ? ' ' + wish : '');
 
     document.title = title;
     pageTitle.textContent = title;
@@ -512,6 +646,7 @@ body.sheet-open{overflow:hidden;}
 
     nameCount.textContent = String(state.name.length) + '/' + MAX_NAME;
     wishCount.textContent = String(state.wish.length) + '/' + MAX_WISH;
+    captionCount.textContent = String(state.caption.length) + '/' + MAX_CAPTION;
 
     if (fit && artRuntime) artRuntime.fit();
   }
@@ -522,9 +657,14 @@ body.sheet-open{overflow:hidden;}
       const url = new URL(window.location.href);
       const name = visibleName();
       const wish = visibleWish();
+      const caption = visibleCaption();
       url.searchParams.delete('gift');
       if (name) url.searchParams.set('name', name); else url.searchParams.delete('name');
       if (wish) url.searchParams.set('wish', wish); else url.searchParams.delete('wish');
+      if (caption === DEFAULT_CAPTION) url.searchParams.delete('caption');
+      else url.searchParams.set('caption', caption);
+      if (state.bouquet === 'classic') url.searchParams.delete('bouquet');
+      else url.searchParams.set('bouquet', state.bouquet);
       window.history.replaceState(null, '', url);
     }catch(e){}
   }
@@ -533,10 +673,10 @@ body.sheet-open{overflow:hidden;}
     const url = new URL(window.location.href);
     url.hash = '';
     url.search = '';
-    const name = visibleName();
-    const wish = visibleWish();
-    url.searchParams.set('name', name);
-    url.searchParams.set('wish', wish);
+    url.searchParams.set('name', visibleName());
+    url.searchParams.set('wish', visibleWish());
+    url.searchParams.set('caption', visibleCaption());
+    url.searchParams.set('bouquet', state.bouquet);
     url.searchParams.set('gift', '1');
     return url.href;
   }
@@ -551,6 +691,7 @@ body.sheet-open{overflow:hidden;}
 
   function openSheet(){
     if (giftMode) return;
+    updateBouquetButtons();
     if (typeof sheet.showModal === 'function') sheet.showModal();
     else sheet.setAttribute('open', '');
     document.body.classList.add('sheet-open');
@@ -583,6 +724,13 @@ body.sheet-open{overflow:hidden;}
     syncUrl();
   }
 
+  function onCaptionInput(){
+    state.caption = captionInput.value.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, MAX_CAPTION);
+    renderText(true);
+    saveDraft();
+    syncUrl();
+  }
+
   function trimName(){
     state.name = visibleName();
     nameInput.value = state.name;
@@ -599,15 +747,29 @@ body.sheet-open{overflow:hidden;}
     syncUrl();
   }
 
+  function trimCaption(){
+    state.caption = visibleCaption();
+    captionInput.value = state.caption;
+    renderText(true);
+    saveDraft();
+    syncUrl();
+  }
+
   function resetAll(){
-    state.name = DEFAULTS.name;
-    state.wish = DEFAULTS.wish;
-    nameInput.value = DEFAULTS.name;
-    wishInput.value = DEFAULTS.wish;
+    state.name = '';
+    state.wish = '';
+    state.caption = DEFAULT_CAPTION;
+    state.bouquet = 'classic';
+    nameInput.value = '';
+    wishInput.value = '';
+    captionInput.value = DEFAULT_CAPTION;
+    artEl.setAttribute('data-bouquet', 'classic');
+    if (artRuntime && artRuntime.setBouquet) artRuntime.setBouquet('classic');
+    updateBouquetButtons();
     removeDraft();
     renderText(true);
     syncUrl();
-    showMessage('Вернули букет из видео.');
+    showMessage('Шаблон очищен — заполните имя, пожелание и подпись.');
   }
 
   function downloadGift(){
@@ -653,8 +815,10 @@ body.sheet-open{overflow:hidden;}
   async function shareGift(){
     const html = buildGiftHtml();
     const name = visibleName();
+    const caption = visibleCaption();
     const title = name ? 'Букет для ' + name : 'Цифровой букет';
-    const text = name ? 'Для ' + name + ': цветы, которые не завянут.' : 'Цветы, которые не завянут.';
+    const text = (name ? 'Для ' + name + ': ' : '') +
+      (caption ? caption + '.' : 'Цифровой букет из символов.');
 
     if (navigator.share && typeof File !== 'undefined' && navigator.canShare){
       try{
@@ -694,19 +858,41 @@ body.sheet-open{overflow:hidden;}
     const art = shell.querySelector('#art');
     const artWrap = shell.querySelector('#artWrap');
     const name = shell.querySelector('#name');
+    const wish = shell.querySelector('#wish');
+    const eyebrow = shell.querySelector('#eyebrow');
     const tag = shell.querySelector('#openEditor');
+    const displayName = visibleName();
+    const displayWish = visibleWish();
+    const displayCaption = visibleCaption();
 
     if (art){
+      art.setAttribute('data-bouquet', state.bouquet);
       art.removeAttribute('style');
       art.removeAttribute('width');
       art.removeAttribute('height');
     }
     if (artWrap) artWrap.removeAttribute('style');
     if (name){
+      name.textContent = displayName || 'тебе';
+      name.classList.remove('is-prompt');
       name.removeAttribute('style');
       name.removeAttribute('tabindex');
       name.removeAttribute('title');
       name.removeAttribute('aria-haspopup');
+    }
+    if (wish){
+      wish.textContent = displayWish;
+      wish.hidden = !displayWish;
+      wish.classList.remove('is-prompt');
+      wish.removeAttribute('style');
+      wish.removeAttribute('tabindex');
+      wish.removeAttribute('role');
+      wish.removeAttribute('title');
+      wish.removeAttribute('aria-haspopup');
+    }
+    if (eyebrow){
+      eyebrow.textContent = displayCaption;
+      eyebrow.hidden = !displayCaption;
     }
     if (tag){
       tag.removeAttribute('id');
@@ -716,11 +902,10 @@ body.sheet-open{overflow:hidden;}
       tag.removeAttribute('aria-haspopup');
     }
 
-    const displayName = visibleName();
-    const displayWish = visibleWish();
-    const title = displayName ? 'Для ' + displayName + ' — маленький подарок' : 'Маленький подарок';
+    const title = displayName ? 'Для ' + displayName + ' — маленький подарок' : 'Цифровой букет — маленький подарок';
     const description = 'Цифровой букет из символов' + (displayName ? ' для ' + displayName : '') +
-      ': цветы, которые не завянут.' + (displayWish ? ' ' + displayWish : '');
+      ': ' + (displayCaption ? displayCaption.charAt(0).toLowerCase() + displayCaption.slice(1) : 'цветы, которые не завянут') + '.' +
+      (displayWish ? ' ' + displayWish : '');
 
     const runtimeSource = bouquetRuntime.toString();
 
@@ -748,7 +933,34 @@ body.sheet-open{overflow:hidden;}
 
   function bouquetRuntime(){
     var TAU = Math.PI * 2;
-function bouquet() {
+    var THEMES = {
+      classic: {
+        flowers: ['#ff9cda', '#f4f0e4', '#ff6278', '#f8cd61', '#e9a0c5', '#f4d373', '#d1aff0'],
+        types: ['daisy', 'daisy', 'rose', 'daisy', 'rose', 'daisy', 'daisy'],
+        daisyCenter: '#f6ce64', roseCenter: '#ffc4b7',
+        bowLight: '#e4a6bd', bowShade: '#d98ca8'
+      },
+      rose: {
+        flowers: ['#f7a9c4', '#fbd6e2', '#e85d7a', '#f3b6ca', '#fde7ee', '#d94f6e', '#f8c8d7'],
+        types: ['rose', 'rose', 'rose', 'rose', 'rose', 'rose', 'rose'],
+        daisyCenter: '#f6ce64', roseCenter: '#ffd8cf',
+        bowLight: '#f3b8cd', bowShade: '#e492b0'
+      },
+      daisy: {
+        flowers: ['#fffdf4', '#fff3c4', '#f8e79a', '#ffffff', '#f6ecc0', '#fff8e0', '#ffe07a'],
+        types: ['daisy', 'daisy', 'daisy', 'daisy', 'daisy', 'daisy', 'daisy'],
+        daisyCenter: '#f2c84b', roseCenter: '#ffc4b7',
+        bowLight: '#e9d9a8', bowShade: '#cdb97a'
+      },
+      lilac: {
+        flowers: ['#c9a7f2', '#e7d9ff', '#9d7ad6', '#d8c2ff', '#b48ce0', '#f0e6ff', '#b79be8'],
+        types: ['daisy', 'rose', 'daisy', 'rose', 'daisy', 'daisy', 'rose'],
+        daisyCenter: '#f6ce64', roseCenter: '#efd8ff',
+        bowLight: '#c7b0e6', bowShade: '#a98bd1'
+      }
+    };
+function bouquet(themeId) {
+  const theme = THEMES[themeId] || THEMES.classic;
   const points = [];
   const add = (x, y, z, color, char, light = 1) => points.push({ x, y, z, color, char, light });
   const line = (a, b, color, char = '|', width = 0.008) => {
@@ -763,15 +975,19 @@ function bouquet() {
         );
   };
   // A real depth model: stems behind leaves, paper around them and petals in front.
-  const flowers = [
-    { x: -0.41, y: -0.73, z: 0.05, r: 0.245, color: '#ff9cda', type: 'daisy', tilt: -0.2 },
-    { x: 0.03, y: -0.83, z: -0.02, r: 0.235, color: '#f4f0e4', type: 'daisy', tilt: 0.1 },
-    { x: 0.43, y: -0.61, z: 0.08, r: 0.225, color: '#ff6278', type: 'rose', tilt: 0.24 },
-    { x: -0.7, y: -0.34, z: 0.17, r: 0.205, color: '#f8cd61', type: 'daisy', tilt: -0.42 },
-    { x: -0.15, y: -0.36, z: 0.31, r: 0.23, color: '#e9a0c5', type: 'rose', tilt: -0.12 },
-    { x: 0.69, y: -0.22, z: 0.05, r: 0.2, color: '#f4d373', type: 'daisy', tilt: 0.36 },
-    { x: 0.3, y: -0.18, z: 0.38, r: 0.21, color: '#d1aff0', type: 'daisy', tilt: 0.18 },
+  const flowerShapes = [
+    { x: -0.41, y: -0.73, z: 0.05, r: 0.245, tilt: -0.2 },
+    { x: 0.03, y: -0.83, z: -0.02, r: 0.235, tilt: 0.1 },
+    { x: 0.43, y: -0.61, z: 0.08, r: 0.225, tilt: 0.24 },
+    { x: -0.7, y: -0.34, z: 0.17, r: 0.205, tilt: -0.42 },
+    { x: -0.15, y: -0.36, z: 0.31, r: 0.23, tilt: -0.12 },
+    { x: 0.69, y: -0.22, z: 0.05, r: 0.2, tilt: 0.36 },
+    { x: 0.3, y: -0.18, z: 0.38, r: 0.21, tilt: 0.18 },
   ];
+  const flowers = flowerShapes.map((f, i) => ({
+    x: f.x, y: f.y, z: f.z, r: f.r, tilt: f.tilt,
+    color: theme.flowers[i], type: theme.types[i]
+  }));
   for (const f of flowers) {
     line([f.x, f.y, 0.01], [0.02, 1.08, -0.06], '#689b65', '|');
     line([f.x + 0.018, f.y, 0.01], [0.04, 1.08, -0.06], '#a8ca79', ':');
@@ -858,7 +1074,7 @@ function bouquet() {
       for (let y = -0.057; y <= 0.057; y += 0.009)
         for (let x = -0.06; x <= 0.06; x += 0.009)
           if (x * x + y * y < 0.0035)
-            put(x, y, 0.12, '#f6ce64', Math.round((x + y) * 500) % 3 ? 'o' : '@', 0.8);
+            put(x, y, 0.12, theme.daisyCenter, Math.round((x + y) * 500) % 3 ? 'o' : '@', 0.8);
     } else {
       for (let ring = 0; ring < 5; ring++) {
         const petals = 5 + ring,
@@ -883,7 +1099,7 @@ function bouquet() {
       }
       for (let a = 0; a < Math.PI * 5; a += 0.09) {
         const r = (0.026 * a) / (Math.PI * 5);
-        put(Math.cos(a) * r, Math.sin(a) * r, 0.18, '#ffc4b7', '@', 1);
+        put(Math.cos(a) * r, Math.sin(a) * r, 0.18, theme.roseCenter, '@', 1);
       }
     }
     // Tiny pointed sepals below each flower.
@@ -911,7 +1127,7 @@ function bouquet() {
           0.025 + side * (0.035 + 0.15 * (1 - Math.cos(a))),
           0.79 + Math.sin(a) * 0.065 + v,
           0.43,
-          '#e4a6bd',
+          theme.bowLight,
           Math.abs(v) > 0.01 ? '+' : '=',
           0.8 + Math.sin(a) * 0.15,
         );
@@ -921,7 +1137,7 @@ function bouquet() {
           0.025 + side * (t * 0.13 + Math.sin(t * 5) * 0.025) + v,
           0.79 + t * 0.25,
           0.4,
-          '#d98ca8',
+          theme.bowShade,
           '/',
           0.8,
         );
@@ -934,7 +1150,8 @@ function bouquet() {
     if (!canvas || !canvas.getContext) return { fit: function(){} };
 
     var ctx = canvas.getContext('2d');
-    var points = bouquet();
+    var themeId = canvas.getAttribute('data-bouquet') || 'classic';
+    var points = bouquet(themeId);
     var TOP = -1.018, BOTTOM = 1.070, MAX_W = 1.86;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var start = performance.now();
@@ -1024,6 +1241,12 @@ function bouquet() {
       if (visible) frame = requestAnimationFrame(draw);
     }
 
+    function setBouquet(id){
+      themeId = THEMES[id] ? id : 'classic';
+      points = bouquet(themeId);
+      schedule();
+    }
+
     if (window.IntersectionObserver){
       var io = new IntersectionObserver(function(entries){
         visible = entries[0].isIntersecting;
@@ -1046,16 +1269,18 @@ function bouquet() {
 
     fitName();
     frame = requestAnimationFrame(draw);
-    return { fit: fitName };
+    return { fit: fitName, setBouquet: setBouquet };
   }
 
   let artRuntime = null;
+  artEl.setAttribute('data-bouquet', state.bouquet);
   renderText(false);
   artRuntime = bouquetRuntime();
+  updateBouquetButtons();
 
   if (giftMode){
     document.body.classList.add('gift-mode');
-    [nameEl, openBtn].forEach(function(el){
+    [nameEl, wishEl, openBtn].forEach(function(el){
       if (!el) return;
       el.removeAttribute('tabindex');
       el.removeAttribute('role');
@@ -1064,7 +1289,7 @@ function bouquet() {
     });
   }
 
-  [openBtn, nameEl].forEach(function(el){
+  [openBtn, nameEl, wishEl].forEach(function(el){
     if (!el) return;
     el.addEventListener('click', openSheet);
     el.addEventListener('keydown', function(e){
@@ -1080,14 +1305,26 @@ function bouquet() {
   shareBtn.addEventListener('click', shareGift);
   nameInput.addEventListener('input', onNameInput);
   wishInput.addEventListener('input', onWishInput);
+  captionInput.addEventListener('input', onCaptionInput);
   nameInput.addEventListener('blur', trimName);
   wishInput.addEventListener('blur', trimWish);
+  captionInput.addEventListener('blur', trimCaption);
   nameInput.addEventListener('keydown', function(e){
     if (e.key === 'Enter'){ e.preventDefault(); wishInput.focus(); }
   });
   wishInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); captionInput.focus(); }
+  });
+  captionInput.addEventListener('keydown', function(e){
     if (e.key === 'Enter'){ e.preventDefault(); closeSheet(); }
   });
+  if (bouquetPicker){
+    bouquetPicker.addEventListener('click', function(e){
+      const btn = e.target.closest ? e.target.closest('[data-bouquet]') : null;
+      if (!btn || !bouquetPicker.contains(btn)) return;
+      selectBouquet(btn.getAttribute('data-bouquet'));
+    });
+  }
   sheet.addEventListener('click', function(e){
     if (e.target !== sheet) return;
     var rect = sheet.getBoundingClientRect();
